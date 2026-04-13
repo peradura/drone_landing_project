@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/Dockerfile">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/Dockerfile" />
+              <option name="updatedContent" value="# Use the official Python image as a parent image&#10;FROM python:3.9-slim&#10;&#10;# Set the working directory in the container&#10;WORKDIR /app&#10;&#10;# Copy the requirements file into the container&#10;COPY requirements.txt ./&#10;&#10;# Install the dependencies&#10;RUN pip install --no-cache-dir -r requirements.txt&#10;&#10;# Copy the rest of the application code into the container&#10;COPY src/ ./src&#10;COPY data/ ./data&#10;COPY models/ ./models&#10;&#10;# Set the default command to execute the training script&#10;CMD [&quot;python&quot;, &quot;src/train.py&quot;]" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/requirements.txt">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/requirements.txt" />
+              <option name="updatedContent" value="tensorflow&#10;opencv-python&#10;albumentations" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/train.py">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/train.py" />
+              <option name="updatedContent" value="import tensorflow as tf&#10;from tensorflow.keras.optimizers import Adam&#10;from dataset import DroneDataset&#10;from model import build_model, dice_loss&#10;from config import DATA_PATH, MODEL_PATH, IMAGE_SIZE, BATCH_SIZE, EPOCHS, LEARNING_RATE&#10;&#10;# Load dataset&#10;dataset = DroneDataset(&#10;    image_dir=f&quot;{DATA_PATH}/images&quot;,&#10;    mask_dir=f&quot;{DATA_PATH}/masks&quot;,&#10;    batch_size=BATCH_SIZE&#10;)&#10;&#10;# Build model&#10;model = build_model(input_shape=(*IMAGE_SIZE, 3))&#10;model.compile(optimizer=Adam(learning_rate=LEARNING_RATE), loss=dice_loss, metrics=['accuracy'])&#10;&#10;# Train model&#10;model.fit(dataset, epochs=EPOCHS)&#10;&#10;# Save model&#10;model.save(f&quot;{MODEL_PATH}/SLZ_AI_224x224_DeepLabV3.keras&quot;)" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/utils.py">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/utils.py" />
+              <option name="updatedContent" value="import tensorflow as tf&#10;import numpy as np&#10;&#10;def convert_to_tflite(keras_model, output_path):&#10;    converter = tf.lite.TFLiteConverter.from_keras_model(keras_model)&#10;    tflite_model = converter.convert()&#10;    with open(output_path, 'wb') as f:&#10;        f.write(tflite_model)&#10;&#10;def calculate_landing_zone(mask):&#10;    indices = np.where(mask &gt; 0.5)&#10;    if len(indices[0]) == 0:&#10;        return None&#10;    center_x = np.mean(indices[1])&#10;    center_y = np.mean(indices[0])&#10;    return int(center_x), int(center_y)" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
